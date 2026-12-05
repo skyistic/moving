@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import FaqAccordion from "./components/faq-accordion";
+import FeatureShowcase, { type Feature } from "./components/feature-showcase";
+import TopBar from "./components/top-bar";
 
 export const metadata: Metadata = {
   title: "What is Artiss?",
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
 // a hairline rule. The FAQ is the last row on this version.
 // Paragraphs in [square brackets] are unfinished draft notes and render muted
 // so they're easy to spot while writing.
-// The year-by-year strip under "The roadmap": huge year, bold title, short
+// The year-by-year strip under "Timeline": huge year, bold title, short
 // blurb, with the image on the opposite side each row. A row with an `image`
 // fills a square frame (cropped with object-cover); without one it shows a
 // 16:10 tone-block placeholder.
@@ -81,6 +83,135 @@ const years: {
   },
 ];
 
+// The roadmap strip: a hairline down the middle, months on the left of it and
+// the work on the right. Each month owns a block of scroll tall enough that its
+// label pins to the middle of the viewport for the whole block, then hands off
+// to the next month as the block scrolls out.
+// NOTE: which month each item lands in is a placeholder — the titles come from
+// what's promised in the copy above, but nothing here is a committed date.
+const roadmap: {
+  month: string;
+  year: string;
+  items: { title: string; text: ReactNode }[];
+}[] = [
+  {
+    month: "Jan",
+    year: "2027",
+    items: [
+      {
+        title: "Artiss.com launches",
+        text: "Artfol and Artiss Shop come together as one platform. Log in with your existing account and everything is where you left it.",
+      },
+      {
+        title: "Groups return",
+        text: "One of the most requested features comes back, rebuilt for the new platform.",
+      },
+    ],
+  },
+  {
+    month: "Feb",
+    year: "2027",
+    items: [
+      {
+        title: "Scaling the marketplace",
+        text: "Digital downloads, adoptables and other ways to buy and sell, beyond prints and merch.",
+      },
+    ],
+  },
+  {
+    month: "Mar",
+    year: "2027",
+    items: [
+      {
+        title: "Full profile customisation",
+        text: "Rearrange, hide and organise your profile tabs however you like.",
+      },
+    ],
+  },
+  {
+    month: "Apr",
+    year: "2027",
+    items: [
+      {
+        title: "Wallpapers for everyone",
+        text: "More colors and wallpapers for free users, with custom uploads for Prisma.",
+      },
+      {
+        title: "Upgraded infrastructure",
+        text: "The groundwork for a faster, more reliable platform as the community grows.",
+      },
+    ],
+  },
+  {
+    month: "May",
+    year: "2027",
+    items: [
+      {
+        title: "Print-on-demand early access",
+        text: "The first shops open, with production and shipping handled for you.",
+      },
+    ],
+  },
+  {
+    month: "Jun",
+    year: "2027",
+    items: [
+      {
+        title: "Better discovery",
+        text: "New ways to find artists, and new ways to have your own work found.",
+      },
+    ],
+  },
+  {
+    month: "Jul",
+    year: "2027",
+    items: [
+      {
+        title: "Events and challenges",
+        text: "A fuller calendar of community challenges, contests and collaborations.",
+      },
+    ],
+  },
+  {
+    month: "Aug",
+    year: "2027",
+    items: [
+      {
+        title: "Shops open to everyone",
+        text: "Print-on-demand comes out of early access for the whole community.",
+      },
+    ],
+  },
+];
+
+// "The new look": pick one on the right, the picture on the left changes.
+// Only the community shot exists so far — the rest fall back to a tone block
+// until there's a screenshot to drop in.
+const newLook: Feature[] = [
+  {
+    title: "Community",
+    text: "Threads, challenges and the artists you follow, all in one feed.",
+    image: "/preview_1.png",
+  },
+  {
+    title: "Your profile, your way",
+    text: "Rearrange, hide and organise your tabs, with more colors and wallpapers than ever.",
+    image: "/preview_2.png",
+    // Keeps the customisation panel in frame rather than the empty wallpaper.
+    align: "object-right-top",
+  },
+  {
+    title: "A shop built your way",
+    text: "Prints, merch and digital goods, with production and shipping handled for you.",
+    image: "/preview_3.png",
+  },
+  {
+    title: "A digital marketplace",
+    text: "Commissions, donations and digital sales, paid straight to you through Artiss.",
+    tone: "bg-yellow",
+  },
+];
+
 // The FAQ, rendered by ./faq-accordion as a one-at-a-time accordion. An answer
 // may end in a link; `link` renders after the answer text, styled like the
 // hero's Kezui link.
@@ -142,6 +273,8 @@ const faqs: {
 
 const sections: {
   heading: string;
+  /** Anchor target for the top bar. Gets scroll-margin from globals.css. */
+  id?: string;
   /** Lead line above the copy, set larger than body text. */
   subheading?: string;
   paragraphs?: string[];
@@ -152,10 +285,12 @@ const sections: {
   cta?: { label: string; href: string };
   /** Sign-off line, set in the display face. */
   signoff?: string;
-  /** Renders a placeholder image grid after the copy. */
-  imageGrid?: boolean;
+  /** Renders the pick-a-feature showcase after the copy, full width. */
+  features?: boolean;
   /** Renders the FAQ list after the copy. */
   faq?: boolean;
+  /** Renders the month-by-month roadmap strip after the copy, full width. */
+  roadmap?: boolean;
   /** Renders the year-by-year timeline strip after the copy, full width. */
   timeline?: boolean;
 }[] = [
@@ -169,6 +304,7 @@ const sections: {
   },
   {
     heading: "What's happening",
+    id: "whats-happening",
     paragraphs: [
       "For a while now, I've been thinking a lot about what comes next for Artfol and how we can do more to support our community.",
       "Over the past few months, I've been speaking with the founder of Artiss Shop, a platform some of you may already be familiar with. They help artists earn from their artwork by giving them the tools and support to launch their own merchandise collections.",
@@ -221,7 +357,7 @@ const sections: {
   },
   {
     heading: "The new look",
-    imageGrid: true,
+    features: true,
   },
   {
     heading: "Help us build Artiss.com",
@@ -236,11 +372,23 @@ const sections: {
   },
   {
     heading: "FAQ",
+    id: "faq",
     faq: true,
   },
   {
     heading: "The roadmap",
-    paragraphs: ["Here's how we got here, and where we're heading next."],
+    id: "roadmap",
+    paragraphs: [
+      "We've got a ton of exciting features coming, here's what you can expect to see soon!",
+    ],
+    roadmap: true,
+  },
+  {
+    heading: "Timeline",
+    id: "timeline",
+    paragraphs: [
+      "A retrospective of where Artfol started and where we are now.",
+    ],
     timeline: true,
   },
 ];
@@ -270,10 +418,12 @@ function Copy({ text }: { text: string }) {
 
 export default function Announcement() {
   return (
-    <div className="flex-1 bg-white text-ink">
+    <div className="flex-1 bg-background text-ink">
+      <TopBar />
+      {/* pt clears the fixed bar (h-14). */}
       <main className="mx-auto max-w-5xl px-6 sm:px-10">
         {/* Hero — art left, announcement right, like a moving notice. */}
-        <header className="flex flex-col items-center gap-10 pt-16 pb-20 sm:flex-row sm:gap-16 sm:pt-24 sm:pb-28">
+        <header className="flex flex-col items-center gap-10 pt-24 pb-20 sm:flex-row sm:gap-16 sm:pt-32 sm:pb-28">
           <img
             src="/images/moved.png"
             alt=""
@@ -303,6 +453,7 @@ export default function Announcement() {
         {sections.map((section) => (
           <section
             key={section.heading}
+            id={section.id}
             className="border-t border-ink/10 py-12 sm:py-16"
           >
             <div className="grid gap-6 sm:grid-cols-[1fr_2.2fr] sm:gap-12">
@@ -369,22 +520,77 @@ export default function Announcement() {
 
               {section.faq ? <FaqAccordion items={faqs} /> : null}
 
-              {section.imageGrid ? (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {TONES.map((tone) => (
-                    <div
-                      key={tone}
-                      className={`flex aspect-[4/3] items-center justify-center rounded-2xl ${tone}`}
-                    >
-                      <span className="text-sm tracking-wide text-ink/50 italic">
-                        image
-                      </span>
+            </div>
+            </div>
+
+            {/* The feature picker — full width, outside the two-column grid,
+                so the picture gets room to be read. */}
+            {section.features ? (
+              <div className="mt-12 sm:mt-16">
+                <FeatureShowcase items={newLook} />
+              </div>
+            ) : null}
+
+            {/* The roadmap strip — full width, outside the two-column grid.
+                One hairline down the middle: the month on the left of it,
+                pinned to the middle of the viewport for as long as its block
+                is passing through, and that month's work on the right of it,
+                scrolling past normally. Each block gets a min height so even
+                a one-item month owns enough scroll for the pin to read. */}
+            {section.roadmap ? (
+              <div className="relative mt-16 sm:mt-24">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-20 w-px bg-ink/15 sm:left-1/2"
+                />
+                {roadmap.map(({ month, year, items }) => (
+                  <div
+                    key={`${month} ${year}`}
+                    className="grid min-h-[70vh] grid-cols-[5rem_1fr] sm:grid-cols-2"
+                  >
+                    <div className="pr-5 text-right sm:pr-12">
+                      {/* top-[50vh] plus the half-height shift is what centers
+                          the month on screen while it's pinned. */}
+                      <div className="sticky top-[50vh] -translate-y-1/2">
+                        <p className="font-display text-3xl leading-none tracking-tight sm:text-5xl">
+                          {month}
+                        </p>
+                        <p className="mt-1 text-sm tracking-wide text-ink/40 sm:text-base">
+                          {year}
+                        </p>
+                      </div>
                     </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            </div>
+
+                    {/* The gap here is what spaces the ten items down the
+                        strip. */}
+                    <ul className="flex flex-col justify-center gap-16 py-12 pl-5 sm:gap-24 sm:pl-12">
+                      {items.map(({ title, text }) => (
+                        <li key={title} className="relative">
+                          {/* Sits on the line: -left-N cancels the ul's
+                              padding, then half the dot's own width. */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2.5 -left-5 size-2.5 -translate-x-1/2 rounded-full bg-ink sm:top-3 sm:-left-12"
+                          />
+                          <h3 className="font-display text-2xl tracking-tight sm:text-3xl">
+                            {title}
+                          </h3>
+                          <p
+                            className={`mt-2 max-w-xs text-[17px] leading-7 sm:max-w-sm ${
+                              isDraftNote(text)
+                                ? "text-ink/35 italic"
+                                : "text-ink/70"
+                            }`}
+                          >
+                            {text}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : null}
 
             {/* The year strip — full width, outside the two-column grid.
                 Rows alternate sides: even years put the copy first, odd
@@ -448,6 +654,28 @@ export default function Announcement() {
             the page just closes the last rule. */}
         <div className="border-t border-ink/10 py-12" />
       </main>
+
+      {/* Sign-off preview — deliberately outside <main> so it escapes the
+          letter's max-w-5xl column and runs the full width of the viewport,
+          inset by its own margin. The 10% black wash knocks the screenshot
+          back a step and gives the rounded edge something to read against
+          where its own white meets the white page.
+          The id is what TopBar watches to know when to get out of the way. */}
+      <div
+        id="preview"
+        className="relative m-3 overflow-hidden rounded-3xl shadow-2xl shadow-ink/10 sm:m-6 sm:rounded-4xl"
+      >
+        <img
+          src="/preview_1.png"
+          alt="The community feed on Artiss.com"
+          className="block w-full"
+          loading="lazy"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-black/10"
+        />
+      </div>
     </div>
   );
 }
