@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import FaqAccordion from "./components/faq-accordion";
 import FeatureShowcase, { type Feature } from "./components/feature-showcase";
+import JoinOutro from "./components/join-outro";
 import TopBar from "./components/top-bar";
 
 export const metadata: Metadata = {
@@ -16,9 +17,9 @@ export const metadata: Metadata = {
 // Paragraphs in [square brackets] are unfinished draft notes and render muted
 // so they're easy to spot while writing.
 // The year-by-year strip under "Timeline": huge year, bold title, short
-// blurb, with the image on the opposite side each row. A row with an `image`
-// fills a square frame (cropped with object-cover); without one it shows a
-// 16:10 tone-block placeholder.
+// blurb, with the image on the opposite side each row, filling a square frame
+// (cropped with object-cover). A year with no image drops the two columns and
+// centers its copy instead.
 const years: {
   year: string;
   title: string;
@@ -185,8 +186,8 @@ const roadmap: {
 ];
 
 // "The new look": pick one on the right, the picture on the left changes.
-// Only the community shot exists so far — the rest fall back to a tone block
-// until there's a screenshot to drop in.
+// Every one has its screenshot now; a `tone` block stands in for any that
+// lose theirs.
 const newLook: Feature[] = [
   {
     title: "Community",
@@ -208,7 +209,54 @@ const newLook: Feature[] = [
   {
     title: "A digital marketplace",
     text: "Commissions, donations and digital sales, paid straight to you through Artiss.",
-    tone: "bg-yellow",
+    image: "/preview_5.png",
+  },
+];
+
+// "Features" — what's coming to the platform, as a single-column list: the
+// name set in the display face with a line about it underneath. Ordered by
+// where each one lands, so the posting and discovery features come first, then
+// the shop, then the platform-wide ones.
+const featureList: { name: string; text: string }[] = [
+  {
+    name: "Multi-image posting",
+    text: "Share a series, a process or a comic page by page in one post, instead of splitting it across several.",
+  },
+  {
+    name: "Improved discoverability",
+    text: "Showing you topics and art you want to see while staying true to our community-first values.",
+  },
+  {
+    name: "Increased product catalogue for shops",
+    text: "More to put your art on, from prints and stickers through to clothing, accessories and homeware.",
+  },
+  {
+    name: "Art Groups",
+    text: "Bringing back a much-loved feature, rebuilt for the new platform with more ways to connect and share.",
+  },
+  {
+    name: "WIP threads + duets",
+    text: "Post a work in progress and let it grow in a thread, or build on someone else's piece with a duet.",
+  },
+  {
+    name: "Archive posts",
+    text: "Take a post off your profile without deleting it, and bring it back whenever you like.",
+  },
+  {
+    name: "Critique posts",
+    text: "Ask for feedback outright, so the comments you get are the kind you were actually after.",
+  },
+  {
+    name: "Better insights",
+    text: "See how your work is doing: what's being viewed, saved and shared, and who it's reaching.",
+  },
+  {
+    name: "Gifting Prisma",
+    text: "Buy Prisma for someone else, whether that's a friend, a mutual or a prize for your own contest.",
+  },
+  {
+    name: "Stronger AI moderation and flagging system",
+    text: "Faster, more accurate moderation, so reports are dealt with quickly and the community stays a good place to be.",
   },
 ];
 
@@ -267,7 +315,7 @@ const faqs: {
   {
     question: "I have feedback or thoughts, where can I leave them?",
     answer: "We welcome any and all feedback, especially in the early stages of the migration. Your comments and ideas will help shape what Artiss.com becomes.",
-    link: { label: "Leave them here", href: "#" },
+    link: { label: "Leave them here", href: "https://artiss.com/feedback" },
   },
 ];
 
@@ -287,6 +335,8 @@ const sections: {
   signoff?: string;
   /** Renders the pick-a-feature showcase after the copy, full width. */
   features?: boolean;
+  /** Renders the single-column list of features, full width. */
+  featureList?: boolean;
   /** Renders the FAQ list after the copy. */
   faq?: boolean;
   /** Renders the month-by-month roadmap strip after the copy, full width. */
@@ -376,13 +426,24 @@ const sections: {
     faq: true,
   },
   {
-    heading: "The roadmap",
+    heading: "Roadmap",
     id: "roadmap",
     paragraphs: [
-      "We've got a ton of exciting features coming, here's what you can expect to see soon!",
+      "A look at what we're building for Artiss.com, from the social side of the platform to the tools that help you earn from your work.",
     ],
-    roadmap: true,
+    featureList: true,
   },
+  // Parked for now: the month-by-month strip below pins dates to features, and
+  // we don't want to commit to those yet. The `roadmap` data and its render
+  // block are both still in place — put this entry back to bring it in.
+  // {
+  //   heading: "The roadmap",
+  //   id: "roadmap",
+  //   paragraphs: [
+  //     "We've got a ton of exciting features coming, here's what you can expect to see soon!",
+  //   ],
+  //   roadmap: true,
+  // },
   {
     heading: "Timeline",
     id: "timeline",
@@ -392,9 +453,6 @@ const sections: {
     timeline: true,
   },
 ];
-
-// Brand tones the placeholder images cycle through.
-const TONES = ["bg-pink", "bg-periwinkle", "bg-cream", "bg-yellow"];
 
 // Draft notes wrapped in [brackets] render muted and italic so they can't be
 // mistaken for finished copy.
@@ -431,7 +489,7 @@ export default function Announcement() {
           />
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
-              We have <em>moved</em>
+              Artfol and Artiss are <em>joining forces</em>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-[19px] leading-8 text-ink/70 sm:mx-0">
               Hey everyone, Stefan here, but you probably know me as Pocky or{" "}
@@ -456,12 +514,24 @@ export default function Announcement() {
             id={section.id}
             className="border-t border-ink/10 py-12 sm:py-16"
           >
-            <div className="grid gap-6 sm:grid-cols-[1fr_2.2fr] sm:gap-12">
-            <h2 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+            {/* `featureList` sections break the two-column rule: heading and
+                lead line stack centered above the grid instead. */}
+            <div
+              className={
+                section.featureList
+                  ? "text-center"
+                  : "grid gap-6 sm:grid-cols-[1fr_2.2fr] sm:gap-12"
+              }
+            >
+            {!section.features && <h2 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
               {section.heading}
-            </h2>
+            </h2>}
 
-            <div className="min-w-0 space-y-5">
+            <div
+              className={`min-w-0 space-y-5 ${
+                section.featureList ? "mx-auto mt-4 max-w-xl" : ""
+              }`}
+            >
               {section.subheading ? (
                 <p className="font-display text-2xl tracking-tight">
                   {section.subheading}
@@ -526,9 +596,28 @@ export default function Announcement() {
             {/* The feature picker — full width, outside the two-column grid,
                 so the picture gets room to be read. */}
             {section.features ? (
-              <div className="mt-12 sm:mt-16">
+              <div className="">
                 <FeatureShowcase items={newLook} />
               </div>
+            ) : null}
+
+            {/* The feature list — two columns in a centered measure under the
+                centered heading, name over blurb, collapsing to one column on
+                small screens. Copy stays left-aligned: centering the blurbs
+                would cost more in readability than the symmetry is worth. */}
+            {section.featureList ? (
+              <ul className="mx-auto mt-10 grid max-w-3xl gap-y-10 sm:mt-14 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12">
+                {featureList.map(({ name, text }) => (
+                  <li key={name}>
+                    <h3 className="font-display text-xl leading-snug tracking-tight sm:text-2xl">
+                      {name}
+                    </h3>
+                    <p className="mt-2 text-[17px] leading-7 text-ink/70">
+                      {text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             ) : null}
 
             {/* The roadmap strip — full width, outside the two-column grid.
@@ -594,15 +683,22 @@ export default function Announcement() {
 
             {/* The year strip — full width, outside the two-column grid.
                 Rows alternate sides: even years put the copy first, odd
-                years lead with the image. */}
+                years lead with the image. A year with no picture — 2027, the
+                one still ahead of us — gives up the two columns and centers
+                instead, so the strip closes on the copy rather than on an
+                empty half. */}
             {section.timeline ? (
               <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-28">
                 {years.map(({ year, title, text, image, caption }, i) => (
                   <div
                     key={year}
-                    className="grid items-center gap-8 sm:grid-cols-2 sm:gap-16"
+                    className={
+                      image
+                        ? "grid items-center gap-8 sm:grid-cols-2 sm:gap-16"
+                        : "text-center"
+                    }
                   >
-                    <div className={i % 2 ? "sm:order-2" : ""}>
+                    <div className={image && i % 2 ? "sm:order-2" : ""}>
                       <p className="font-display text-7xl leading-none tracking-tight sm:text-8xl">
                         {year}
                       </p>
@@ -611,6 +707,8 @@ export default function Announcement() {
                       </h3>
                       <p
                         className={`mt-3 max-w-md text-[17px] leading-7 ${
+                          image ? "" : "mx-auto"
+                        } ${
                           isDraftNote(text)
                             ? "text-ink/35 italic"
                             : "text-ink/70"
@@ -632,17 +730,7 @@ export default function Announcement() {
                           </figcaption>
                         ) : null}
                       </figure>
-                    ) : (
-                      <div
-                        className={`flex aspect-[16/10] items-center justify-center rounded-2xl ${
-                          TONES[i % TONES.length]
-                        } ${i % 2 ? "sm:order-1" : ""}`}
-                      >
-                        <span className="text-sm tracking-wide text-ink/50 italic">
-                          image
-                        </span>
-                      </div>
-                    )}
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -650,32 +738,16 @@ export default function Announcement() {
           </section>
         ))}
 
-        {/* The letter signs off in the early-access section, so the foot of
-            the page just closes the last rule. */}
-        <div className="border-t border-ink/10 py-12" />
       </main>
 
       {/* Sign-off preview — deliberately outside <main> so it escapes the
-          letter's max-w-5xl column and runs the full width of the viewport,
-          inset by its own margin. The 10% black wash knocks the screenshot
-          back a step and gives the rounded edge something to read against
-          where its own white meets the white page.
-          The id is what TopBar watches to know when to get out of the way. */}
-      <div
-        id="preview"
-        className="relative m-3 overflow-hidden rounded-3xl shadow-2xl shadow-ink/10 sm:m-6 sm:rounded-4xl"
-      >
-        <img
-          src="/preview_1.png"
-          alt="The community feed on Artiss.com"
-          className="block w-full"
-          loading="lazy"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-black/10"
-        />
-      </div>
+          letter's max-w-5xl column and runs the full width of the viewport.
+          It grows to fill the screen at the end of the page and hands over to
+          the join prompt; see ./components/join-outro. */}
+      <JoinOutro
+        image="/preview_4.png"
+        alt="The sign-up page on Artiss.com"
+      />
     </div>
   );
 }

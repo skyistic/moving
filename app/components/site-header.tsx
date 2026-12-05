@@ -35,7 +35,7 @@ export default function SiteHeader() {
         </nav>
 
         <a
-          href="#feedback"
+          href="https://artiss.com/feedback"
           className="shrink-0 rounded-full bg-yellow px-4 py-2 text-sm font-semibold text-yellow-ink transition-transform hover:scale-105"
         >
           Give feedback
