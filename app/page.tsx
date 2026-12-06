@@ -483,7 +483,7 @@ export default function Announcement() {
         {/* Hero — art left, announcement right, like a moving notice. */}
         <header className="flex flex-col items-center gap-10 pt-24 pb-20 sm:flex-row sm:gap-16 sm:pt-32 sm:pb-28">
           <img
-            src="/images/moved.png"
+            src="https://res.cloudinary.com/dza5otvnx/image/upload/v1796574381/artiss/Foley/Illustration80_ykf25l.png"
             alt=""
             className="w-60 shrink-0 sm:w-80"
           />
