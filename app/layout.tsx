@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Serif } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "./components/smooth-scroll";
 
-// Instrument Serif only comes in 400 (plus italic); heavier weights on the
-// page are synthesized by the browser.
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+// DM Sans is variable, so every weight the page asks for is a real cut rather
+// than a browser-synthesized one.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
 });
 
@@ -22,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} h-full antialiased`}
+      className={`${dmSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-ink">
         <SmoothScroll />

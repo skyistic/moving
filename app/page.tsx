@@ -220,7 +220,7 @@ const newLook: Feature[] = [
 const featureList: { name: string; text: string }[] = [
   {
     name: "Multi-image posting",
-    text: "Share a series, a process or a comic page by page in one post, instead of splitting it across several.",
+    text: "This has been one of our most requested features, and while we can't offer it just yet, we're excited to say it's on our roadmap!",
   },
   {
     name: "Improved discoverability",
@@ -239,8 +239,8 @@ const featureList: { name: string; text: string }[] = [
     text: "Post a work in progress and let it grow in a thread, or build on someone else's piece with a duet.",
   },
   {
-    name: "Archive posts",
-    text: "Take a post off your profile without deleting it, and bring it back whenever you like.",
+    name: "Print on demand",
+    text: "Anyone can turn their art into products and sell them, with no upfront cost and nothing to store or ship.",
   },
   {
     name: "Critique posts",
@@ -606,7 +606,7 @@ export default function Announcement() {
                 small screens. Copy stays left-aligned: centering the blurbs
                 would cost more in readability than the symmetry is worth. */}
             {section.featureList ? (
-              <ul className="mx-auto mt-10 grid max-w-3xl gap-y-10 sm:mt-14 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12">
+              <ul className="mx-auto mt-10 grid max-w-5xl gap-y-10 sm:mt-14 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-12">
                 {featureList.map(({ name, text }) => (
                   <li key={name}>
                     <h3 className="font-display text-xl leading-snug tracking-tight sm:text-2xl">
