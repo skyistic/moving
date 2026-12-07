@@ -499,13 +499,6 @@ export default function Announcement() {
             className="w-60 shrink-0 sm:w-80"
           />
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            {/* Placeholder mark: swap for the pink Artiss.com wordmark when
-                it exists. The h1's mt-4 is what sits it under this. */}
-            <img
-              src="/logo.png"
-              alt="Artiss.com"
-              className="mx-auto h-12 w-auto sm:mx-0"
-            />
             <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
               Artfol and Artiss are <em>joining forces</em>
             </h1>
