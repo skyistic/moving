@@ -365,7 +365,7 @@ const sections: {
     ],
   },
   {
-    heading: "What's happening",
+    heading: "What's Planned",
     id: "whats-happening",
     paragraphs: [
       "For a while now, I've been thinking a lot about what comes next for Artfol and how we can do more to support our community.",
@@ -375,11 +375,10 @@ const sections: {
     ],
   },
   {
-    heading: "What does this mean for Artfol?",
+    heading: "Artiss.com and the future of Artfol",
     paragraphs: [
-      "Artiss.com will be an evolution of Artfol, with all of your existing artwork, profiles, followers and features carrying over, and remaining untouched.",
-      "Everything you know and love about Artfol will remain at the heart of the platform — you'll still be able to share your art, discover new people, join challenges and meet other creatives, with even more features to come, including new ways to earn from your artwork if you want to.",
-      "I will also continue to lead the development of the platform just as I have over the past few years, but what's exciting is that we now have a bigger team and more resources to make it even better and build the things you've been asking for, including:",
+      "Everything you know and love about Artfol will remain at the heart of the platform. Artiss.com will be an evolution of Artfol, with all of your existing artwork, profiles, followers and features carrying over and remaining intact.",
+      "With a bigger team and more resources, we can now do even more for our community. Alongside introducing new ways for you to earn from your artwork, we'll be working on many of the things you've been asking for over the years, including:",
     ],
     bullets: [
       "Upgraded infrastructure for a faster, more reliable platform",
@@ -389,7 +388,7 @@ const sections: {
       "A better, more active Discord",
     ],
     afterBullets: [
-      "And this is just the beginning. I really want you all to be a part of shaping what Artiss.com becomes. Your ideas and feedback have always been an important part of building Artfol, and that's something we will carry forward.",
+      "And this is just the beginning. I really want you all to be a part of shaping what Artiss.com becomes. Your ideas and feedback have always been an important part of building Artfol, and that's something we'll carry forward.",
     ],
   },
   {
@@ -500,6 +499,13 @@ export default function Announcement() {
             className="w-60 shrink-0 sm:w-80"
           />
           <div className="min-w-0 flex-1 text-center sm:text-left">
+            {/* Placeholder mark: swap for the pink Artiss.com wordmark when
+                it exists. The h1's mt-4 is what sits it under this. */}
+            <img
+              src="/logo.png"
+              alt="Artiss.com"
+              className="mx-auto h-12 w-auto sm:mx-0"
+            />
             <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
               Artfol and Artiss are <em>joining forces</em>
             </h1>
