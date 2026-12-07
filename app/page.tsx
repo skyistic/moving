@@ -31,7 +31,7 @@ const years: {
   {
     year: "2020",
     title: "Artfol as an idea",
-    text: "After years of being part of the Instagram art community, sharing my work and connecting with fellow artists, I began to realize there was a real need for a different kind of platform, one built specifically for artists and their communities. That's where the idea for Artfol was born: a human-centered space where artists can connect, support one another, take part in creative challenges, and make meaningful friendships. A platform that puts community first, rather than focusing on likes and follower counts.",
+    text: "After years of being part of the Instagram art community, sharing my work and connecting with fellow artists, I began to realize there was a real need for a different kind of platform, one built specifically for artists and their communities. That's where the idea for Artfol was born: a human-centered space where artists can connect, support one another, take part in creative challenges, and make meaningful friendships.",
     image: "/images/timeline-2020.png",
     caption: "Early prototype, taken on 8.24.2020",
   },
@@ -45,7 +45,7 @@ const years: {
   {
     year: "2022",
     title: "Artfol Web",
-    text: "We finally brought Artfol to the browser, making the platform more accessible and uploading artwork easier than ever. With roughly half of all artwork being uploaded through the website, it quickly became an important part of how the community shared their creativity.",
+    text: "We finally brought Artfol to the browser, making the platform more accessible and uploading artwork easier than ever. With roughly half of all artwork being uploaded through the website, it quickly became an important part of how the community shared their artwork.",
     image: "/images/timeline-2022.png",
     caption: "Artfol website closed beta, 20.12.2022",
   },
@@ -80,7 +80,7 @@ const years: {
   {
     year: "2027",
     title: "Artfol and Artiss Shop become Artiss.com",
-    text: "In Q1 2027 the two platforms come together as one: a place to share your work, grow an audience and earn from what you make.",
+    text: "In Q1 2027, Artfol and Artiss Shop come together, bringing our communities under one platform with even more ways to share, discover, connect and earn from your art.",
   },
 ];
 
@@ -219,8 +219,8 @@ const newLook: Feature[] = [
 // the shop, then the platform-wide ones.
 const featureList: { name: string; text: string }[] = [
   {
-    name: "Multi-image posting",
-    text: "This has been one of our most requested features, and while we can't offer it just yet, we're excited to say it's on our roadmap!",
+    name: "Multi-image posting for free users",
+    text: "This has been one of our most requested features, and we're excited to say it's on our roadmap for 2027!",
   },
   {
     name: "Improved discoverability",
@@ -235,12 +235,24 @@ const featureList: { name: string; text: string }[] = [
     text: "Bringing back a much-loved feature, rebuilt for the new platform with more ways to connect and share.",
   },
   {
-    name: "WIP threads + duets",
-    text: "Post a work in progress and let it grow in a thread, or build on someone else's piece with a duet.",
-  },
-  {
     name: "Print on demand",
     text: "Anyone can turn their art into products and sell them, with no upfront cost and nothing to store or ship.",
+  },
+  {
+    name: "Expanding the marketplace",
+    text: "New ways to earn! Including selling adoptables, offering memberships and sharing exclusive content with your supporters.",
+  },
+  {
+    name: "Drafts",
+    text: "Start a post, save it and come back to it later, so nothing has to go up before you're happy with it.",
+  },
+  {
+    name: "Display names",
+    text: "Set a display name separate from your username, and change it whenever you like.",
+  },
+  {
+    name: "Stronger scraping defenses",
+    text: "More protection for the work you post, making it harder for your art to be scraped off the platform.",
   },
   {
     name: "Critique posts",
@@ -300,7 +312,7 @@ const faqs: {
   {
     question: "If I'm a free user, will I get any new features?",
     answer:
-      "Absolutely! We're bringing wallpapers to free users for the first time, alongside more profile colors and improved editing tools, giving everyone more ways to personalise their profiles.",
+      "Absolutely! We're bringing wallpapers to free users for the first time, alongside more profile colors and improved editing tools. Everyone will also be able to set and change their display name independently of their username, giving you even more ways to personalise your profile.",
   },
   {
     question: "Are groups coming back?",
@@ -349,7 +361,7 @@ const sections: {
     paragraphs: [
       "Artfol started as a passion project after I'd spent a decade on Instagram. What really pushed me to build it was art challenges. I joined plenty myself, but I always thought there had to be a better way to take part in them without relying on hashtags.",
       "Back in 2020, there wasn't really a social platform built for artists. Everyone I knew wanted somewhere to go that wasn't Instagram or Twitter. They wanted a place where sharing your work, joining challenges and being discovered weren't at the mercy of an algorithm built for something else. So I made one.",
-      "Since then, we've grown into a community of over 500,000 registered users, with thousands of community challenges and millions of artworks shared. Seeing the artwork, the friendships and the little corners of the community you've built here has been one of the coolest things I've ever been able to experience. I'm so grateful to everyone who's been a part of it.",
+      "Since then, we've grown into a community of over 500,000 registered users, with thousands of community challenges and millions of artworks shared. Seeing the artwork, the friendships and the little corners of the community you've built here has been one of the coolest things I've ever been able to experience. I'm incredibly proud of what we've built together, and there's still so much more I want to do for this community.",
     ],
   },
   {
