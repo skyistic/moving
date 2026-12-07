@@ -499,8 +499,15 @@ export default function Announcement() {
             className="w-60 shrink-0 sm:w-80"
           />
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
-              Artfol and Artiss are <em>joining forces</em>
+            {/* Eyebrow — sized and spaced to read as a label, not as copy
+                competing with the headline underneath it. */}
+            <p className="text-[13px] font-medium tracking-[0.18em] text-ink/50 uppercase">
+              The next chapter of Artfol
+            </p>
+            {/* A longer headline than the one this replaced, so it steps down
+                a size to keep the line count sane in the narrow column. */}
+            <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
+              Artfol and Artiss Shop are coming together as Artiss.com
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-[19px] leading-8 text-ink/70 sm:mx-0">
               Hey everyone, Stefan here, but you probably know me as Pocky or{" "}
