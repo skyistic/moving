@@ -6,7 +6,7 @@ import JoinOutro from "./components/join-outro";
 import TopBar from "./components/top-bar";
 
 export const metadata: Metadata = {
-  title: "What is Artiss?",
+  title: "Artiss",
   description:
     "Artfol and Artiss Shop are joining forces to become Artiss.com in Q1 2027. What's happening, why, and what it means for your account.",
 };
@@ -124,8 +124,8 @@ const roadmap: {
     year: "2027",
     items: [
       {
-        title: "Full profile customisation",
-        text: "Rearrange, hide and organise your profile tabs however you like.",
+        title: "Full profile customization",
+        text: "Rearrange, hide and organize your profile tabs however you like.",
       },
     ],
   },
@@ -196,7 +196,7 @@ const newLook: Feature[] = [
   },
   {
     title: "Your profile, your way",
-    text: "Rearrange, hide and organise your tabs, with more colors and wallpapers than ever.",
+    text: "Rearrange, hide and organize your tabs, with more colors and wallpapers than ever.",
     image: "/preview_2.png",
     // Keeps the customisation panel in frame rather than the empty wallpaper.
     align: "object-right-top",
@@ -227,7 +227,7 @@ const featureList: { name: string; text: string }[] = [
     text: "Showing you topics and art you want to see while staying true to our community-first values.",
   },
   {
-    name: "Increased product catalogue for shops",
+    name: "Increased product catalog for shops",
     text: "More to put your art on, from prints and stickers through to clothing, accessories and homeware.",
   },
   {
@@ -312,7 +312,7 @@ const faqs: {
   {
     question: "If I'm a free user, will I get any new features?",
     answer:
-      "Absolutely! We're bringing wallpapers to free users for the first time, alongside more profile colors and improved editing tools. Everyone will also be able to set and change their display name independently of their username, giving you even more ways to personalise your profile.",
+      "Absolutely! We're bringing wallpapers to free users for the first time, alongside more profile colors and improved editing tools. Everyone will also be able to set and change their display name independently of their username, giving you even more ways to personalize your profile.",
   },
   {
     question: "Are groups coming back?",
@@ -365,27 +365,27 @@ const sections: {
     ],
   },
   {
-    heading: "What's Planned",
+    heading: "What we have planned",
     id: "whats-happening",
     paragraphs: [
-      "For a while now, I've been thinking a lot about what comes next for Artfol and how we can do more to support our community.",
-      "Over the past few months, I've been speaking with the founder of Artiss Shop, a platform some of you may already be familiar with. They help artists earn from their artwork by giving them the tools and support to launch their own merchandise collections.",
-      "The more we spoke, the more we realised that we'd both been working towards the same goal in different ways: supporting artists. We felt that by bringing our two platforms together, we could do so much more for both of our communities.",
-      "So today, I'm really excited to announce that in Q1 2027, Artfol and Artiss Shop will be joining forces, combining our two platforms to become Artiss.com.",
+      "For a while now, I've been exploring how we can make Artfol even better and give our community more opportunities to connect, create and support one another.",
+      "Through this, I've been speaking with the founder of Artiss Shop, a no AI platform some of you may already be familiar with. They help artists earn from their artwork by giving them the tools and support to launch their own merchandise collections.",
+      "The more we spoke, the more we realized that we'd both been working toward the same goal in different ways: supporting artists. We felt that by bringing our two platforms together, we could do so much more for both of our communities.",
+      "So with that, I'm really excited to announce that in Q1 2027, we'll be bringing Artfol and Artiss Shop together under one platform, Artiss.com.",
     ],
   },
   {
     heading: "Artiss.com and the future of Artfol",
     paragraphs: [
       "Everything you know and love about Artfol will remain at the heart of the platform. Artiss.com will be an evolution of Artfol, with all of your existing artwork, profiles, followers and features carrying over and remaining intact.",
-      "With a bigger team and more resources, we can now do even more for our community. Alongside introducing new ways for you to earn from your artwork, we'll be working on many of the things you've been asking for over the years, including:",
+      "I'll also continue to lead the development of the platform just as I have over the past few years, now working alongside the team at Artiss Shop. What's exciting is that we now have a bigger team and more resources to make the platform even better. Alongside bringing you new ways to earn from your artwork, we'll be working on many of the things you've been asking for, including:",
     ],
     bullets: [
+      "Multi-image posting for free users",
+      "Art Groups",
       "Upgraded infrastructure for a faster, more reliable platform",
-      "More ways to customise your profile and express yourself",
+      "More ways to customize your profile and express yourself",
       "Better ways to discover artists and be discovered",
-      "More community events and challenges",
-      "A better, more active Discord",
     ],
     afterBullets: [
       "And this is just the beginning. I really want you all to be a part of shaping what Artiss.com becomes. Your ideas and feedback have always been an important part of building Artfol, and that's something we'll carry forward.",
@@ -394,9 +394,9 @@ const sections: {
   {
     heading: "Why Artiss Shop?",
     paragraphs: [
-      "Having spent quite a bit of time speaking with the founder of Artiss Shop, I've realised how much we share in our values, our passion for supporting artists and our vision for what we can build together.",
-      "What makes this such a good fit is how well our two platforms complement each other. While Artfol has focused on building a community for artists, Artiss Shop has spent the past three years helping artists make a living from their art. They help artists sell prints, clothing and accessories, taking care of everything from setting up their shops to production and shipping. It's something I've wanted to bring to Artfol for a long time, but it would have taken me years to build from scratch.",
-      "Artiss Shop also works with artists who have a combined following of over 10 million. By bringing our communities together, we hope to welcome many more artists and art lovers to the platform, creating more opportunities for everyone here to connect, grow and have their work discovered.",
+      "One of the reasons Artiss Shop feels like such a good fit for Artfol is how well our two platforms complement each other.",
+      "While Artfol has focused on building a community for artists, Artiss Shop has spent the past three years helping artists make a living from their art. They help artists sell prints, clothing and accessories, taking care of everything from setting up their shops to production and shipping. It's something I've wanted to bring to Artfol for a long time, but it would have taken me years to build from scratch.",
+      "Artiss Shop also works with artists who have a combined following of over 5 million. By bringing our communities together, we hope to welcome many more artists and art lovers to the platform, creating more opportunities for everyone here to connect, grow and have their work discovered.",
     ],
   },
   {
@@ -412,7 +412,8 @@ const sections: {
     heading: "Bringing you more features",
     paragraphs: [
       "With a bigger team and more resources, we're able to work on a lot more features for the platform. One of the things we're really excited about is bringing print-on-demand to Artiss.com, giving you the ability to launch your own shop and sell everything from art prints and stickers to clothing and accessories, with production and shipping taken care of for you. This will take some time to fully release, but it's something we're really looking forward to.",
-      "There's also a lot coming to the social side of the platform. I'm especially excited about the customisation we've built for the new site. You'll get full profile customisation, so you can rearrange, hide and organise your tabs however you like. This includes introducing more colors and wallpapers for free users, and the ability for Prisma users to upload any wallpaper they choose. We'll also be bringing back some old features like groups, drafts, categories and much more!",
+      "There's also a lot coming to the social side of the platform. I'm especially excited about the customization we've built for the new site. You'll be able to set a display name alongside your username and fully customize your profile, rearranging, hiding and organizing your tabs however you like.",
+      "We're also introducing more colors and wallpapers for free users, with Prisma users able to upload any wallpaper they choose. We'll also be bringing back some old favorites, like groups, drafts and categories, with plenty more to come!",
       "There's a lot more in the works, and you can find more of what we're planning in the roadmap below.",
     ],
   },
@@ -425,7 +426,7 @@ const sections: {
     subheading: "Early access is now open!",
     paragraphs: [
       "You don't have to wait until the official launch to see what we've been working on. Early access is now open, and you can try out the new platform using your existing Artfol account.",
-      "This is still the early days of Artiss.com, and we really want to build it with you. We've added a feedback form to the new site, so please use it to tell us what's working, what's broken and what you'd like to see next. We read every submission, and your feedback will help shape what the platform becomes.",
+      "We're still in the early stages of Artiss.com, and we want to build the platform around your feedback and what you want to see from us. We've added a feedback form to the new site, so please share your ideas, tell us what's working, what isn't and what you'd love to see next. We read every submission, and your feedback will directly shape what we build going forward.",
       "Thank you for being a part of Artfol's journey so far. I'm really excited about what comes next, and I can't wait to share it with you all.",
     ],
     cta: { label: "Try the early access", href: "https://artiss.com" },
@@ -510,14 +511,8 @@ export default function Announcement() {
               Artfol and Artiss Shop are coming together
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-[19px] leading-8 text-ink/70 sm:mx-0">
-              Hey everyone, Stefan here, but you probably know me as Pocky or{" "}
-              <a
-                href="https://artiss.com/artist/kezui"
-                className="font-medium text-blue-600 underline decoration-blue-600/40 underline-offset-4 hover:decoration-blue-600"
-              >
-                Kezui
-              </a>
-              . Over the past few years, we've built something really special
+              Hey everyone, Stefan here, but you probably know me as Pocky or
+              Kezui. Over the past few years, we've built something really special
               together with Artfol. Today, I'm excited to share what we've been
               working on and what the next chapter holds for our community.
             </p>
