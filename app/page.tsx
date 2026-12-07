@@ -506,8 +506,8 @@ export default function Announcement() {
             </p>
             {/* A longer headline than the one this replaced, so it steps down
                 a size to keep the line count sane in the narrow column. */}
-            <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-              Artfol and Artiss Shop are coming together as Artiss.com
+            <h1 className="mt-3 font-display text-2xl leading-[1.05] tracking-tight sm:text-5xl">
+              Artfol and Artiss Shop are coming together
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-[19px] leading-8 text-ink/70 sm:mx-0">
               Hey everyone, Stefan here, but you probably know me as Pocky or{" "}
