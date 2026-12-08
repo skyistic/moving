@@ -296,11 +296,6 @@ const faqs: {
       "Yes. Your artwork, profile, followers and features all carry over untouched. Log in with your existing account and pick up right where you left off.",
   },
   {
-    question: "Do I have to sell anything?",
-    answer:
-      "Not at all. Print-on-demand is there if you want it, and nothing about sharing your work and taking part in the community depends on it.",
-  },
-  {
     question: "What will happen to Prisma?",
     answer:
       "Prisma isn't going anywhere! We'll be keeping the subscription while adding more benefits, including custom profile backgrounds and early access to upcoming features like Print on Demand.",
