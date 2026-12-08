@@ -365,7 +365,7 @@ const sections: {
     id: "whats-happening",
     paragraphs: [
       "For a while now, I've been exploring how we can make Artfol even better and give our community more opportunities to connect, create and support one another.",
-      "Through this, I've been speaking with the founder of Artiss Shop, a no AI platform some of you may already be familiar with. They help artists earn from their artwork by giving them the tools and support to launch their own merchandise collections.",
+      "Through this, I've been speaking with the founder of Artiss Shop, a no-AI platform some of you may already be familiar with. They help artists earn from their artwork by giving them the tools and support to launch their own merchandise collections.",
       "The more we spoke, the more we realized that we'd both been working toward the same goal in different ways: supporting artists. We felt that by bringing our two platforms together, we could do so much more for both of our communities.",
       "So with that, I'm really excited to announce that in Q1 2027, we'll be bringing Artfol and Artiss Shop together under one platform, Artiss.com.",
     ],
