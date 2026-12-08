@@ -195,14 +195,14 @@ const newLook: Feature[] = [
     image: "/preview_1.png",
   },
   {
-    title: "Your profile, your way",
+    title: "A profile that's uniquely yours",
     text: "Rearrange, hide and organize your tabs, with more colors and wallpapers than ever.",
     image: "/preview_2.png",
     // Keeps the customisation panel in frame rather than the empty wallpaper.
     align: "object-right-top",
   },
   {
-    title: "A shop built your way",
+    title: "Create your own collection",
     text: "Prints, merch and digital goods, with production and shipping handled for you.",
     image: "/preview_3.png",
   },
@@ -225,10 +225,6 @@ const featureList: { name: string; text: string }[] = [
   {
     name: "Improved discoverability",
     text: "Showing you topics and art you want to see while staying true to our community-first values.",
-  },
-  {
-    name: "Increased product catalog for shops",
-    text: "More to put your art on, from prints and stickers through to clothing, accessories and homeware.",
   },
   {
     name: "Art Groups",
@@ -378,11 +374,11 @@ const sections: {
     heading: "Artiss.com and the future of Artfol",
     paragraphs: [
       "Everything you know and love about Artfol will remain at the heart of the platform. Artiss.com will be an evolution of Artfol, with all of your existing artwork, profiles, followers and features carrying over and remaining intact.",
-      "I'll also continue to lead the development of the platform just as I have over the past few years, now working alongside the team at Artiss Shop. What's exciting is that we now have a bigger team and more resources to make the platform even better. Alongside bringing you new ways to earn from your artwork, we'll be working on many of the things you've been asking for, including:",
+      "I'll also continue to lead the development of the platform just as I have over the past few years, now working alongside Artiss Shop. What's exciting is that we now have a bigger team and more resources to make the platform even better. Alongside bringing you new ways to earn from your artwork, we'll be working on many of the things you've been asking for, including:",
     ],
     bullets: [
       "Multi-image posting for free users",
-      "Art Groups",
+      "Art and fandom groups",
       "Upgraded infrastructure for a faster, more reliable platform",
       "More ways to customize your profile and express yourself",
       "Better ways to discover artists and be discovered",
@@ -414,7 +410,7 @@ const sections: {
       "With a bigger team and more resources, we're able to work on a lot more features for the platform. One of the things we're really excited about is bringing print-on-demand to Artiss.com, giving you the ability to launch your own shop and sell everything from art prints and stickers to clothing and accessories, with production and shipping taken care of for you. This will take some time to fully release, but it's something we're really looking forward to.",
       "There's also a lot coming to the social side of the platform. I'm especially excited about the customization we've built for the new site. You'll be able to set a display name alongside your username and fully customize your profile, rearranging, hiding and organizing your tabs however you like.",
       "We're also introducing more colors and wallpapers for free users, with Prisma users able to upload any wallpaper they choose. We'll also be bringing back some old favorites, like groups, drafts and categories, with plenty more to come!",
-      "There's a lot more in the works, and you can find more of what we're planning in the roadmap below.",
+      "There's a lot more in the works, and you can find more of what we're planning in the roadmap near the bottom of the page.",
     ],
   },
   {
@@ -441,7 +437,7 @@ const sections: {
     heading: "Roadmap",
     id: "roadmap",
     paragraphs: [
-      "A look at what we're building for Artiss.com, from the social side of the platform to the tools that help you earn from your work.",
+      "A look at some of the features we have planned for Artiss.com in 2027.",
     ],
     featureList: true,
   },
