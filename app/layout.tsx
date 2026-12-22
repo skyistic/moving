@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SmoothScroll from "./components/smooth-scroll";
@@ -12,17 +12,33 @@ const dmSans = DM_Sans({
   style: ["normal", "italic"],
 });
 
+// The pair artiss.com itself ships: Outfit for display, Plus Jakarta Sans for
+// body. Only the devnote site uses them (via `font-heading` / `font-body`) —
+// the Artfol letter stays on DM Sans. Both are variable fonts, so carrying
+// them costs two files rather than a weight each.
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+
+// Fallback only — this layout is shared by every subdomain, so each page sets
+// its own title and description. This shows if one ever forgets to.
 export const metadata: Metadata = {
-  title: "Artfol is joining Artiss",
+  title: "Artiss",
   description:
-    "Artfol is becoming Artiss. Here's what's changing, what's staying the same, and what happens next.",
+    "Artfol and Artiss Shop are coming together under one platform, Artiss.com.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${outfit.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-ink">
         <SmoothScroll />

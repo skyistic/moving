@@ -24,9 +24,16 @@ const EXPAND = "duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)]";
 export default function JoinOutro({
   image,
   alt,
+  headline = "Join Artiss today",
+  ctaLabel = "Get started",
+  ctaHref = "https://artiss.com",
 }: {
   image: string;
   alt: string;
+  /** Overridable so sites on other subdomains can close on their own words. */
+  headline?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }) {
   const sentinel = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -90,7 +97,7 @@ export default function JoinOutro({
                   : "translate-y-5 opacity-0 blur-[6px]"
               }`}
             >
-              Join Artiss today
+              {headline}
             </h2>
 
             {/* The entrance lives on the wrapper so the button keeps its own
@@ -108,7 +115,7 @@ export default function JoinOutro({
                   `background` can only cross-fade, it can't sweep. The label
                   rides above it and flips to white as it passes. */}
               <a
-                href="https://artiss.com"
+                href={ctaHref}
                 className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-white px-8 py-3.5 text-[15px] font-semibold text-ink shadow-lg shadow-ink/20 transition-colors duration-300 ease-out hover:text-white focus-visible:text-white motion-reduce:transition-none"
               >
                 <span
@@ -120,7 +127,7 @@ export default function JoinOutro({
                   // it — and the bottom stays pinned by the origin.
                   className="absolute -inset-px origin-bottom scale-y-0 bg-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-[1.03] group-focus-visible:scale-y-[1.03] motion-reduce:transition-none"
                 />
-                <span className="relative">Get started</span>
+                <span className="relative">{ctaLabel}</span>
               </a>
             </div>
           </div>
