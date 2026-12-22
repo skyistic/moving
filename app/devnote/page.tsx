@@ -203,7 +203,7 @@ const sections: {
     id: "vision",
     paragraphs: [
       "Our vision is to create an all-in-one platform for artists, bringing together everything you need to showcase your artwork, connect with other artists and earn from your art in a community that supports you!",
-      "A space that's uniquely yours, where you can showcase your portfolio, design and sell merchandise, offer commissions, receive tips and bring together all the different ways you earn from your creativity under one link.",
+      "A place to showcase your portfolio, design and sell merchandise, offer commissions, receive tips and bring together all the different ways you earn from your artwork under one link.",
       "Up until now, much of what we've done at Artiss has been centred around individual collaborations and merchandise collections. Moving forward, we really want to give you something that feels like your very own shop.",
     ],
   },
@@ -211,8 +211,7 @@ const sections: {
     heading: "What's coming to Artiss.com?",
     id: "whats-coming",
     paragraphs: [
-      "One of the things we're most excited about is introducing more ways for you to earn from your artwork, from commissions and tips to digital goods, adoptables and much more, all from your own storefront!",
-      "We're also introducing a whole range of new tools to give you greater creative freedom, flexibility and control over how you run your shop.",
+      "One of the things we're most excited about is introducing more ways for you to earn from your artwork, from commissions and tips to digital goods, adoptables and much more!",
       "You'll also have access to all of Artfol's existing social features, including sharing artwork, participating in community challenges, connecting with other creatives and discovering new artists. These features are entirely optional, but we'd absolutely love to see you getting involved in the community if it's something you'd enjoy!",
       "Here's a little look at some of the things we're working on introducing throughout 2027!",
     ],
